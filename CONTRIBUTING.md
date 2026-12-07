@@ -4,8 +4,8 @@ Small experiment, kept tidy.
 
 ## Rules that come first
 
-- **No secrets and no private content** in the repository or in the shelf. A pin is readable by everyone who has access to the shelf. gitleaks scans staged changes before every commit.
-- **The shelf link is written in the skill.** Do not add other links to private artifacts, files or accounts.
+- **No secrets and no private content** in the repository. A pin is readable by everyone the shelf's owner shares it with. gitleaks scans staged changes before every commit.
+- **No shelf link in the repo.** Each user's link lives in `~/.claude/steps-shelf-url` on their machine. Do not add links to private artifacts, files or accounts. `scripts/check_repo.py` fails if one is added.
 - **Claude deletes a pin only when asked.** Keep that rule in the skill.
 
 ## Commits

@@ -47,7 +47,7 @@ h1 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-h
 .who input[type="text"] { font: inherit; font-size: 14px; min-height: 36px; width: 11em; max-width: 100%; padding: 0 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; }
 .who .mine { display: flex; align-items: center; gap: 6px; }
 .who .mine input { width: 18px; height: 18px; accent-color: var(--accent); }
-button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #list { display: flex; flex-direction: column; gap: 12px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
@@ -79,6 +79,11 @@ details pre { margin: 0 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; f
 .ghost { font: inherit; font-size: 13px; min-height: 36px; padding: 0 12px; color: var(--muted); background: transparent; border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
 .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .ghost.danger { color: var(--warn); border-color: var(--warn); }
+.tall { min-height: 44px; }
+.exportbox { display: flex; flex-direction: column; gap: 8px; }
+.exportbox[hidden] { display: none; }
+.exportbox label { font-size: 13px; color: var(--muted); }
+.exportbox textarea { font-family: var(--font-mono); font-size: 12px; line-height: 1.55; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px; min-height: 200px; resize: vertical; }
 .note { border: 1px dashed var(--line-strong); border-radius: 12px; padding: 20px 16px; display: flex; flex-direction: column; gap: 6px; }
 .note h2 { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin: 0; }
 .note p { margin: 0; color: var(--muted); max-width: 46ch; }
@@ -104,6 +109,12 @@ details pre { margin: 0 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; f
     <label for="me">Your name</label>
     <input type="text" id="me" autocomplete="off" placeholder="e.g. Nicolas">
     <label class="mine" for="mineOnly"><input type="checkbox" id="mineOnly"> Only my pins</label>
+    <button type="button" class="ghost tall" id="copyAll">Copy all steps</button>
+  </div>
+  <div class="exportbox" id="exportBox" hidden>
+    <label for="exportText">Copying was blocked here. The text is selected below: copy it with your keyboard or the menu.</label>
+    <textarea id="exportText" readonly rows="10"></textarea>
+    <button type="button" class="ghost tall" id="exportHide">Hide</button>
   </div>
   <section id="list" aria-live="polite"></section>
 </main>
@@ -184,6 +195,48 @@ details pre { margin: 0 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; f
     try {
       navigator.clipboard.writeText(t).then(function () { toast(okMsg); }, legacy);
     } catch (e) { legacy(); }
+  }
+
+  // Every pin (open and archived) as plain Markdown, for a backup or to move elsewhere.
+  function oneLine(v) { return String(v == null ? '' : v).replace(/\s*\n\s*/g, ' ').trim(); }
+  function toMarkdown() {
+    var out = ['# Steps shelf', '', 'Copied ' + new Date().toISOString() + '. ' + pins.length + (pins.length === 1 ? ' entry.' : ' entries.'), ''];
+    pins.forEach(function (p) {
+      var meta = ['Status: ' + p.status];
+      if (p.owner) meta.push('Owner: ' + oneLine(p.owner));
+      if (p.source) meta.push('Source: ' + oneLine(p.source));
+      if (p.createdAt) meta.push('Added: ' + oneLine(p.createdAt));
+      if (p.remindAt) meta.push('Reminder: ' + oneLine(p.remindAt));
+      if (p.stuck) meta.push('Stuck on step ' + (p.stuck.step + 1));
+      out.push('## ' + (oneLine(p.title) || 'Untitled pin'), '', meta.join(' · '), '');
+      p.steps.forEach(function (s) { out.push('- [' + (s.done ? 'x' : ' ') + '] ' + oneLine(s.text)); });
+      if (p.original) {
+        out.push('', 'Original reply:', '');
+        String(p.original).split(/\r?\n/).forEach(function (l) { out.push(l ? '> ' + l : '>'); });
+      }
+      out.push('');
+    });
+    return out.join('\n');
+  }
+
+  function showExport(md) {
+    $('exportBox').hidden = false;
+    $('exportText').value = md;
+    $('exportText').focus();
+    $('exportText').select();
+  }
+
+  // Called only from the button's click handler, so the clipboard call keeps the user gesture.
+  function copyAll() {
+    if (state !== 'ready') { toast('Your steps are still loading.'); return; }
+    if (!pins.length) { toast('Nothing on the shelf to copy yet.'); return; }
+    var md = toMarkdown(), n = pins.length;
+    $('exportBox').hidden = true;
+    try {
+      navigator.clipboard.writeText(md).then(function () {
+        toast('Copied ' + n + (n === 1 ? ' entry' : ' entries') + ' as Markdown.');
+      }, function () { showExport(md); });
+    } catch (e) { showExport(md); }
   }
 
   function toggleStep(p, i) {
@@ -319,6 +372,8 @@ details pre { margin: 0 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; f
   $('me').value = me;
   $('mineOnly').checked = mineOnly;
   $('me').addEventListener('input', function () { me = $('me').value; lsSet('shelf-me', me); render(); });
+  $('copyAll').addEventListener('click', copyAll);
+  $('exportHide').addEventListener('click', function () { $('exportBox').hidden = true; $('copyAll').focus(); });
   $('mineOnly').addEventListener('change', function () { mineOnly = $('mineOnly').checked; lsSet('shelf-mine', mineOnly ? '1' : '0'); render(); });
 
   function normalize(id, d) {
