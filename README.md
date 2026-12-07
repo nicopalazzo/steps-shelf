@@ -5,7 +5,7 @@ Add the steps from a Claude reply to your own Steps shelf (a published Claude ar
 Say "add to the shelf" after a reply with steps, or "what's open?" to read the shelf. Claude opens the shelf in the side panel each time.
 
 - Repo: https://github.com/nicopalazzo/steps-shelf
-- Version: 0.3.2. Licence: MIT.
+- Version: 0.3.3. Licence: MIT.
 - Maintainer: Nicolas Palazzo. Contact: https://nicolaspalazzo.com/en/contact
 
 ## Where your steps are stored
@@ -76,6 +76,7 @@ If you only uninstall the plugin, the shelf artifact and every step in it stay o
 
 ## Changes
 
+- 0.3.3: the shelf page uses system fonts, so it no longer contacts Google; AGENTS.md holds the approved tools.
 - 0.3.2: "Copy all steps" button; docs say where steps are stored, what the plugin reaches, how to remove it; DECISIONS.md and SERVICES.md.
 - 0.3.1: the command is "add to the shelf" (not "pin the steps"). Existing shelves keep working.
 - 0.3.0: each user gets their own shelf, created on first use. No shelf link in the repo.

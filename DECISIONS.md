@@ -12,10 +12,10 @@ Why: the README says it lets you tick steps from any device while Claude reads y
 What: the code is under the MIT licence (`LICENSE`, added in commit 28e2ee4).
 Why: no reason was recorded.
 
-## Google Fonts on the shelf page (2026-10-16, 0.1.0)
+## System fonts on the shelf page (2026-12-07, 0.3.3)
 
-What: the page loads Bricolage Grotesque, Instrument Sans and JetBrains Mono from Google Fonts.
-Why: no reason was recorded. Cost: it sends the visitor's IP address to Google. System fonts are the fallback.
+What: the page uses the device's own fonts. From 0.1.0 to 0.3.2 it loaded Bricolage Grotesque, Instrument Sans and JetBrains Mono from Google Fonts.
+Why: loading them sent each visitor's IP address to Google, no reason for them was recorded, and Bricolage Grotesque is on the owner's list of fonts to avoid. Approved by Nicolas Palazzo on 7 December 2026.
 
 ## Reminders through the device tool (2026-10-16, 0.1.0)
 
