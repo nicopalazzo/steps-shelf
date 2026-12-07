@@ -22,7 +22,6 @@ Maintainer: Nicolas Palazzo. Contact: https://nicolaspalazzo.com/en/contact
 - **A file on your machine:** the skill reads and writes `~/.claude/steps-shelf-url` with Bash.
 - **claude.ai artifacts:** on first use, after asking you, it publishes one artifact (the shelf page) on your account. After that it reads, writes and deletes documents in that artifact's `pins` collection. Each entry holds the full original reply.
 - **Reminders:** when you ask, it creates reminders on your device with the device Reminders tool.
-- **Google Fonts:** the shelf page loads its fonts from Google. This sends the visitor's IP address to Google.
 - **Your browser:** the page stores your name and the "Only my pins" setting in the browser's localStorage.
 - **Your clipboard:** the "Copy all steps" button and the "I'm stuck here" button copy text to the clipboard, only when you press them.
 

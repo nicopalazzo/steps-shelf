@@ -4,6 +4,16 @@ All notable changes to steps-shelf. The format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-07
+
+### Changed
+
+- The shelf page uses system fonts instead of Google Fonts, so opening it no longer sends your IP address to Google.
+
+### Added
+
+- `AGENTS.md`: the Hum(a)in rules for AI tools working on this repo, with the approved tools list.
+
 ## [0.3.2] - 2026-12-07
 
 ### Added
