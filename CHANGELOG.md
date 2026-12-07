@@ -4,10 +4,20 @@ All notable changes to steps-shelf. The format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-07
+
 ### Added
 
-- Screenshots of the shelf page (sample data) in the README.
-- Repository standards: licence, contributing guide, security note, issue and PR templates, a `check` workflow and a secret scan.
+- "Copy all steps" button on the shelf page. It copies every entry (open and archived) as plain Markdown, with ticks, dates and the original reply. If the clipboard is blocked, the text is shown in a box, already selected.
+- README: repo link, maintainer and contact, where steps are stored, backup, and how to remove the plugin, the link file and the shelf.
+- `DECISIONS.md`: the main choices and why.
+- `SERVICES.md`: the outside services the plugin depends on and what happens when each is down.
+- `.github/CODEOWNERS`.
+
+### Changed
+
+- The plugin and marketplace descriptions, `SECURITY.md` and `CONTRIBUTING.md` no longer describe a shared shelf or a link written in the skill. `SECURITY.md` now lists everything the plugin reaches, and notes that older commits contain the maintainer's own shelf link.
+- Changelog: two items left under "Unreleased" moved to 0.2.1, the first release that included them.
 
 ## [0.3.1] - 2026-10-16
 
@@ -33,6 +43,8 @@ All notable changes to steps-shelf. The format follows [Keep a Changelog](https:
 ### Added
 
 - The skill opens the shelf in the side pane after every pin, so the user sees the result at once.
+- Screenshots of the shelf page (sample data) in the README.
+- Repository standards: licence, contributing guide, security note, issue and PR templates, a `check` workflow and a secret scan.
 
 ## [0.2.0] - 2026-10-16
 
