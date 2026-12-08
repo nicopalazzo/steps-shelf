@@ -4,6 +4,10 @@ All notable changes to steps-shelf. The format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Changed
+
+- `.gitignore` keeps private working notes (`STATUS.md`, `docs/handover-*.md`) out of the repository.
+
 ## [0.3.3] - 2026-12-07
 
 ### Changed
